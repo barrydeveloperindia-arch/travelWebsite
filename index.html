@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITO Holidays | Premium Luxury Travel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Transparent Glass Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">ITO <span>Holidays</span></a>
+            <nav class="nav-links">
+                <a href="#destinations" class="nav-item">Destinations</a>
+                <a href="#experiences" class="nav-item">Experiences</a>
+                <a href="#about" class="nav-item">About Us</a>
+                <a href="booking.html" class="btn-primary">Book Now</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" style="background-image: url('assets/images/hero.png');">
+            <div class="hero-gradient"></div>
+            <div class="container hero-content">
+                <span class="subheading animate-fade-in"><i class="fas fa-star hidden-mobile"></i> Elevate Your Journey</span>
+                <h1 class="animate-slide-up">Discover the World's Best Kept Secrets.</h1>
+                <p class="animate-slide-up-delayed">Curated luxury travel experiences designed exclusively for the modern explorer. Unwind, indulge, and escape.</p>
+                <div class="hero-actions animate-fade-in-delayed">
+                    <a href="#destinations" class="btn-primary">Explore Packages</a>
+                    <a href="#destinations" class="btn-secondary"><i class="fas fa-play"></i> Watch Video</a>
+                </div>
+                
+                <div class="trust-metrics animate-fade-in-delayed">
+                    <div class="metric"><i class="fas fa-users"></i> 15,000+ Happy Explorers</div>
+                    <div class="metric"><i class="fas fa-award"></i> IATA Approved Agent</div>
+                    <div class="metric"><i class="fas fa-star"></i> 4.9/5 Luxury Rating</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Packages Section -->
+        <section id="destinations" class="packages-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subheading-dark">Hand-Picked</span>
+                    <h2>Featured Journeys</h2>
+                    <p>Immerse yourself in unparalleled luxury, hand-crafted itineraries, and breathtaking locales.</p>
+                </div>
+                
+                <div class="package-grid">
+                    <!-- Package Card 1 -->
+                    <article class="package-card glass-card">
+                        <div class="card-image">
+                            <img src="assets/images/moscow.png" alt="St. Basil's Cathedral in Moscow">
+                            <div class="card-badges">
+                                <span class="badge trending">Trending</span>
+                                <span class="badge duration">6 Days</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Mystical Moscow</h3>
+                            <p class="card-desc">Experience the grandeur of Red Square and the enchanting Russian winter illuminated in gold.</p>
+                            <div class="card-meta">
+                                <span><i class="fas fa-plane-departure"></i> Ex Delhi</span>
+                                <span class="price">From ₹1,08,000</span>
+                            </div>
+                            <div class="card-footer">
+                                <a href="packages/mystical-moscow.html" class="btn-outline">View Itinerary</a>
+                                <a href="booking.html" class="btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Package Card 2 -->
+                    <article class="package-card glass-card">
+                        <div class="card-image">
+                            <img src="assets/images/sri_lanka.png" alt="Luxury train in Sri Lanka">
+                            <div class="card-badges">
+                                <span class="badge premium">Premium</span>
+                                <span class="badge duration">8 Days</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Sri Lankan Escape</h3>
+                            <p class="card-desc">A serene, ultra-luxury journey through misty tea plantations and ancient mountain temples.</p>
+                            <div class="card-meta">
+                                <span><i class="fas fa-plane-departure"></i> Ex Mumbai</span>
+                                <span class="price">From ₹1,32,000</span>
+                            </div>
+                            <div class="card-footer">
+                                <a href="packages/sri-lankan-escape.html" class="btn-outline">View Itinerary</a>
+                                <a href="booking.html" class="btn-primary">Book Now</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Direct Lead Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subheading-dark">Reach Out</span>
+                    <h2>Tailor Your Experience</h2>
+                    <p>Contact our concierge for bespoke itineraries, priority bookings, and VIP assistance.</p>
+                </div>
+                <div class="contact-form-wrapper glass-card">
+                    <form id="lead-form" class="lead-form">
+                        <div class="form-row">
+                            <input type="text" id="lead-name" placeholder="Your Name" required>
+                            <input type="email" id="lead-email" placeholder="Your Email" required>
+                        </div>
+                        <input type="text" id="lead-phone" placeholder="Your Phone Number" required>
+                        <textarea id="lead-message" placeholder="Tell us about your dream destination..." rows="4" required></textarea>
+                        <button type="submit" class="btn-primary" id="lead-btn" style="width: 100%;">Request Priority Callback</button>
+                    </form>
+                    <div id="lead-success" style="display:none; text-align:center; padding: 2rem;">
+                        <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 1rem;"></i>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Inquiry Received</h3>
+                        <p style="color:var(--text-main);">Our luxury concierge will be in touch shortly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Elevated Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">ITO <span>Holidays</span></a>
+                    <p>Your gateway to premium global adventures. We redefine what it means to travel.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Concierge Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@itoholidays.com</p>
+                    <p><i class="fas fa-phone"></i> +91 98764 11934</p>
+                    <p><i class="fas fa-map-marker-alt"></i> SCO 91-92, Chandigarh, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ITO Holidays. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/919876411934" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <script src="js/script.js"></script>
+</body>
+</html>

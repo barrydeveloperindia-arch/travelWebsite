@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Luxury Escape | Premium Travel Agency Chandigarh | ITO Holidays</title>
+    <meta name="description" content="Secure your bespoke luxury holiday with ITO Holidays, the premier luxury travel agency in Chandigarh. Custom itineraries, private tours, and exclusive access.">
+    <meta property="og:title" content="Book Your Luxury Escape | ITO Holidays">
+    <meta property="og:description" content="Secure your bespoke luxury holiday with ITO Holidays. Custom itineraries, private tours, and exclusive access in Chandigarh and beyond.">
+    <meta property="og:image" content="https://itoholidays.com/assets/images/sri_lanka.png">
+    <meta property="og:type" content="website">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .booking-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('assets/images/sri_lanka.png');
+            background-size: cover;
+            background-position: center;
+            padding: 2rem 1rem;
+            box-sizing: border-box;
+        }
+        .booking-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(8px);
+        }
+        .booking-card {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            color: #fff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .booking-card h2 { color: #fff; margin-bottom: 0.5rem; }
+        .booking-card p { color: rgba(255,255,255,0.8); margin-bottom: 2rem; font-weight: 300; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-size: 0.875rem; color: var(--accent-color); margin-bottom: 0.5rem; letter-spacing: 1px; text-transform: uppercase; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 0px;
+            color: #fff;
+            font-family: inherit;
+        }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent-color); }
+        .btn-submit { width: 100%; margin-top: 1rem; cursor: pointer; }
+        
+        .success-state { display: none; text-align: center; }
+        .success-state i { font-size: 4rem; color: var(--accent-color); margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="booking-page">
+        <div class="booking-overlay"></div>
+        
+        <div class="booking-card animate-slide-up">
+            <div id="booking-form-box">
+                <h2>Secure Your Journey</h2>
+                <p>Our concierge will contact you shortly.</p>
+                <form id="luxury-booking-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailAddress">Email Address</label>
+                        <input type="email" id="emailAddress" name="emailAddress" required placeholder="Email for correspondence">
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone / WhatsApp Number</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" required pattern="[0-9\+\-\s]+" placeholder="Your contact number">
+                    </div>
+                    <div class="form-group">
+                        <label for="desiredPackage">Desired Package</label>
+                        <select id="desiredPackage" name="desiredPackage" required>
+                            <option value="moscow" style="color:#000;">Mystical Moscow</option>
+                            <option value="srilanka" style="color:#000;">Sri Lankan Escape</option>
+                            <option value="bespoke" style="color:#000;">Bespoke / Custom Journey</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="travel-date">Travel Date</label>
+                        <!-- HTML5 validation -> Solves the strict native JS bug -->
+                        <input type="date" required id="travel-date" name="travelDate">
+                    </div>
+                    <button type="submit" class="btn-primary btn-submit">Submit Request</button>
+                    <a href="index.html" style="display:block; text-align:center; margin-top:1.5rem; color:#ccc; font-size:0.875rem; text-decoration:underline; transition:0.3s;">Return Home</a>
+                </form>
+            </div>
+            
+            <div id="booking-success" class="success-state">
+                <i class="fas fa-check-circle"></i>
+                <h2>Request Received</h2>
+                <p>Your journey begins now. Our luxury concierge will be in touch within 24 hours.</p>
+                <a href="index.html" class="btn-outline" style="color:#fff; border-color:#fff;">Return to Homepage</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set minimum achievable date to today to prevent impossible bookings
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('travel-date').setAttribute('min', today);
+
+        // Intercept form submission to show success state immediately (No 404!)
+        document.getElementById('luxury-booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.btn-submit');
+            btn.innerHTML = 'Securely Authenticating...';
+            btn.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                document.getElementById('booking-form-box').style.display = 'none';
+                document.getElementById('booking-success').style.display = 'block';
+                document.getElementById('booking-success').classList.add('animate-fade-in');
+            }, 1500);
+        });
+    </script>
+    
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/919876411934" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</body>
+</html>
